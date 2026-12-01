@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MULTIMARKET | Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-strip">
+        COMPRA, VENDE Y DESCUBRE · TODO EN UN SOLO LUGAR
+    </div>
+
+    <header>
+        <div class="header-main">
+            <a href="#" class="brand">
+                <span class="brand-mark">M</span>
+                <span class="brand-name">
+                    MULTI<span>MARKET</span>
+                    <small>MARKETPLACE DIGITAL</small>
+                </span>
+            </a>
+
+            <div class="search-box">
+                <input type="text" id="searchInput"
+                    placeholder="¿Qué estás buscando?">
+                <button onclick="searchProducts()">Buscar</button>
+            </div>
+
+            <button class="cart-button" onclick="openCart()">
+                🛒 Mi carrito
+                <span id="cartCount">0</span>
+            </button>
+        </div>
+
+        <nav id="navCategories">
+            <button class="active" data-category="Todos">Todos</button>
+            <button data-category="Muebles">Muebles</button>
+            <button data-category="Programación">Programación</button>
+            <button data-category="Detalles">Detalles</button>
+            <button data-category="Tecnología">Tecnología</button>
+            <button data-category="Servicios">Servicios</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">BIENVENIDO A MULTIMARKET</span>
+
+                <h1>
+                    Todo lo que necesitas,<br>
+                    <em>en un mismo lugar.</em>
+                </h1>
+
+                <p>
+                    Explora productos, encuentra servicios y descubre
+                    nuevas oportunidades. Una experiencia de compra
+                    sencilla y confiable.
+                </p>
+
+                <a href="#catalogo" class="hero-link">
+                    Explorar catálogo →
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <div class="hero-circle"></div>
+                <div class="hero-box">M</div>
+                <div class="hero-small-card">
+                    COMPRA<br><b>FÁCIL</b>
+                </div>
+                <div class="hero-spark">✦</div>
+            </div>
+        </section>
+
+        <section class="trust-row">
+            <div>
+                <span>◇</span>
+                <p>
+                    <b>Variedad</b>
+                    <small>Productos y servicios</small>
+                </p>
+            </div>
+
+            <div>
+                <span>✓</span>
+                <p>
+                    <b>Fácil de usar</b>
+                    <small>Navegación sencilla</small>
+                </p>
+            </div>
+
+            <div>
+                <span>⌂</span>
+                <p>
+                    <b>Todo en un lugar</b>
+                    <small>Compra y descubre</small>
+                </p>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ENCUENTRA LO QUE BUSCAS</span>
+                    <h2>Explora por categorías</h2>
+                </div>
+                <p>Elige una categoría para descubrir las opciones disponibles.</p>
+            </div>
+
+            <div class="categories">
+                <button class="category" onclick="filterCategory('Muebles')">
+                    <span class="category-icon">⌂</span>
+                    <b>Muebles</b>
+                    <small>Hogar y decoración</small>
+                </button>
+
+                <button class="category" onclick="filterCategory('Programación')">
+                    <span class="category-icon">⌘</span>
+                    <b>Programación</b>
+                    <small>Soluciones digitales</small>
+                </button>
+
+                <button class="category" onclick="filterCategory('Detalles')">
+                    <span class="category-icon">✿</span>
+                    <b>Detalles</b>
+                    <small>Regalos especiales</small>
+                </button>
+
+                <button class="category" onclick="filterCategory('Tecnología')">
+                    <span class="category-icon">▣</span>
+                    <b>Tecnología</b>
+                    <small>Accesorios y equipos</small>
+                </button>
+
+                <button class="category" onclick="filterCategory('Servicios')">
+                    <span class="category-icon">⚒</span>
+                    <b>Servicios</b>
+                    <small>Ayuda profesional</small>
+                </button>
+            </div>
+        </section>
+
+        <section class="section-block catalog-section" id="catalogo">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">SELECCIÓN MULTIMARKET</span>
+                    <h2 id="catalogTitle">Productos y servicios</h2>
+                </div>
+                <span class="catalog-note">Opciones disponibles para ti</span>
+            </div>
+
+            <div class="products" id="productList"></div>
+        </section>
+
+        <section class="seller-section">
+            <div class="seller-copy">
+                <span class="eyebrow">CRECE CON NOSOTROS</span>
+                <h2>¿Quieres ofrecer tus productos o servicios?</h2>
+                <p>
+                    Completa el formulario y déjanos conocer tu propuesta.
+                    Este formulario es una demostración académica.
+                </p>
+            </div>
+
+            <form id="sellerForm" class="seller-form">
+                <input required placeholder="Nombre del vendedor">
+                <input required type="email" placeholder="Correo electrónico">
+
+                <select required>
+                    <option value="">Tipo de oferta</option>
+                    <option>Producto</option>
+                    <option>Servicio</option>
+                </select>
+
+                <textarea placeholder="Describe tu producto o servicio"></textarea>
+
+                <button type="submit">
+                    Enviar información →
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <a class="footer-brand" href="#">
+            <span class="brand-mark">M</span>
+            MULTIMARKET
+        </a>
+
+        <p>Un espacio para descubrir, comprar y ofrecer.</p>
+
+        <small>
+            © 2026 MULTIMARKET · Proyecto académico de JavaScript y DOM
+        </small>
+    </footer>
+
+    <!-- CARRITO DE COMPRAS -->
+
+    <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+    <aside class="cart-panel" id="cartPanel">
+        <div class="cart-head">
+            <div>
+                <span class="eyebrow">TU SELECCIÓN</span>
+                <h2>Mi carrito</h2>
+            </div>
+
+            <button class="close" onclick="closeCart()">×</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-foot">
+            <div class="total">
+                <span>Total</span>
+                <strong id="cartTotal">Bs 0.00</strong>
+            </div>
+
+            <button class="checkout" onclick="finishOrder()">
+                Continuar con el pedido →
+            </button>
+
+            <p class="notice">
+                Demostración académica. No se realizan pagos reales.
+            </p>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
